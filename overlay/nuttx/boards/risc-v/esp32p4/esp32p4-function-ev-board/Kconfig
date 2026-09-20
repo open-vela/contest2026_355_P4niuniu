@@ -1,0 +1,32 @@
+#
+# For a description of the syntax of this configuration file,
+# see the file kconfig-language.txt in the NuttX tools repository.
+#
+
+if ARCH_BOARD_ESP32P4_FUNCTION_EV_BOARD
+
+config ESP32P4_FUNCDEV_LCD
+	bool "MIPI-DSI LCD (EK79007 1024x600)"
+	default n
+	depends on ESPRESSIF_MIPI_DSI && ESPRESSIF_SPIRAM
+	select DRIVERS_VIDEO
+	select VIDEO_FB
+	select FB_UPDATE
+	---help---
+		Bring up the EK79007 MIPI-DSI panel (1024x600 RGB565), allocate a
+		PSRAM framebuffer, bind it to the DSI controller and register
+		/dev/fb0.  Also powers the MIPI PHY via on-chip LDO channel 3.
+
+config ESP32P4_FUNCDEV_AUDIO
+	bool "ES8311 audio codec + NS4150 speaker amp"
+	default n
+	depends on ESPRESSIF_I2S0 && ESPRESSIF_I2C0
+	select AUDIO
+	select AUDIO_ES8311
+	---help---
+		Bring up the ES8311 codec (I2C0 @ 0x18, shared bus with the GT911
+		touch controller) on I2S0 and register /dev/pcm0 (playback) and
+		/dev/pcm_in0 (capture).  Also enables the NS4150 speaker amplifier
+		power pin (GPIO53).
+
+endif # ARCH_BOARD_ESP32P4_FUNCTION_EV_BOARD

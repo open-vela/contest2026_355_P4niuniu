@@ -1,0 +1,10 @@
+############################################################################
+# apps/examples/tbswitch/Make.defs
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+############################################################################
+
+ifneq ($(CONFIG_EXAMPLES_TBSWITCH),)
+CONFIGURED_APPS += $(APPDIR)/examples/tbswitch
+endif

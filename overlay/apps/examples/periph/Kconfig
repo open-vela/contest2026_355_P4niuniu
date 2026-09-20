@@ -1,0 +1,32 @@
+#
+# For a description of the syntax of this configuration file,
+# see the file kconfig-language.txt in the NuttX tools repository.
+#
+
+config EXAMPLES_PERIPH
+	tristate "ESP32-P4 peripheral self-test"
+	default n
+	depends on I2C_DRIVER
+	---help---
+		Self-test of the on-board peripherals of the ESP32-P4 Function EV
+		Board: I2C bus scan (GT911 touch / ES8311 codec), GT911 register
+		readback, RTC, internal temperature sensor and the BOOT button.
+
+if EXAMPLES_PERIPH
+
+config EXAMPLES_PERIPH_PROGNAME
+	string "Program name"
+	default "periph"
+	---help---
+		This is the name of the program that will be used when the NSH ELF
+		program is installed.
+
+config EXAMPLES_PERIPH_PRIORITY
+	int "Task priority"
+	default 100
+
+config EXAMPLES_PERIPH_STACKSIZE
+	int "Stack size"
+	default DEFAULT_TASK_STACKSIZE
+
+endif
