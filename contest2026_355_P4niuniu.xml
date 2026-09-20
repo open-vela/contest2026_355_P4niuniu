@@ -1,16 +1,14 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <manifest>
   <!--
-    Team repo manifest. Includes the full openvela base project set
-    (openvela.xml in this same repo) and adds this team repo as a self-ref
-    project, exposing its work-form subdirectories to openvela working-tree
-    locations via <linkfile>. remote/default come from the included openvela.xml.
+    Team 355 (P4niuniu) manifest. Includes the full openvela base project
+    (openvela.xml) and adds this team repo as a self-reference.
+
+    Our work is distributed as a path-preserving overlay (overlay/):
+    run overlay/sync.sh <workspace> to apply it onto the openvela tree,
+    then build the esp32p4-function-ev-board:nsh configuration.
   -->
   <include name="openvela.xml"/>
 
-  <project path="contest2026_355_P4niuniu" name="contest2026_355_P4niuniu">
-    <linkfile src="app/hello_app" dest="packages/demos/contest2026_355_hello_app"/>
-    <linkfile src="quickapp/hello_quickapp" dest="packages/apps/contest2026_355_hello_quickapp"/>
-    <linkfile src="board/contest_board" dest="vendor/openvela/boards/contest2026_355_board"/>
-  </project>
+  <project path="contest2026_355_P4niuniu" name="contest2026_355_P4niuniu"/>
 </manifest>

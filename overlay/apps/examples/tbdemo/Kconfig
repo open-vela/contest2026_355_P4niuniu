@@ -1,0 +1,31 @@
+#
+# For a description of the syntax of this configuration file,
+# see the file kconfig-language.txt in the NuttX tools repository.
+#
+
+config EXAMPLES_TBDEMO
+	tristate "Touch board demos (grid20 / paint)"
+	default n
+	depends on GRAPHICS_LVGL
+	select LV_USE_CANVAS
+	---help---
+		LVGL canvas touch demos for the ESP32-P4 Function EV Board.
+		grid: 20x20-pixel cells with black gridlines on white,
+		tapping cycles through a 10-color palette.  paint: pink
+		canvas, touching draws black strokes.
+
+if EXAMPLES_TBDEMO
+
+config EXAMPLES_TBDEMO_PROGNAME
+	string "Program name"
+	default "tbdemo"
+
+config EXAMPLES_TBDEMO_PRIORITY
+	int "Demo task priority"
+	default 100
+
+config EXAMPLES_TBDEMO_STACKSIZE
+	int "Stack size"
+	default 32768
+
+endif

@@ -1,0 +1,29 @@
+#
+# For a description of the syntax of this configuration file,
+# see the file kconfig-language.txt in the NuttX tools repository.
+#
+
+config EXAMPLES_TBSWITCH
+	tristate "tbdemo switch helper (tiny stack)"
+	default n
+	depends on EXAMPLES_TBDEMO
+	---help---
+		2 KB-stack task that hands a demo-switch request to the running
+		tbdemo instance through a shared variable.  Spawning a second
+		32 KB-stack tbdemo at runtime freezes the board; this avoids it.
+
+if EXAMPLES_TBSWITCH
+
+config EXAMPLES_TBSWITCH_PROGNAME
+	string "Program name"
+	default "tbswitch"
+
+config EXAMPLES_TBSWITCH_PRIORITY
+	int "Helper task priority"
+	default 90
+
+config EXAMPLES_TBSWITCH_STACKSIZE
+	int "Stack size"
+	default 2048
+
+endif
